@@ -104,8 +104,8 @@ async function resolve(kind: CatalogKind, terms: string[], rxNormId?: string | n
     if (result.outcome === "none" || result.outcome === "error") lookupNotes.push(`"${term}": ${result.photonReason ?? "no match"}`);
     for (const c of result.candidates) if (!candidates.some((x) => x.value === c.value)) candidates.push(c);
   }
-  // Photon caps name searches at 20 results in an unstable order, so the plain ingredient can be
-  // missing (e.g. "codeine" has 142 matches). An RxNorm code resolves exactly.
+  // A broad name (e.g. "codeine") matches many entries, so the plain ingredient may not be among the
+  // options returned. An RxNorm code resolves exactly.
   if (rxNormId && /^\d+$/.test(rxNormId)) {
     const result = await lookup(kind, { rxNormId });
     for (const c of result.candidates) if (!candidates.some((x) => x.value === c.value)) candidates.unshift(c);

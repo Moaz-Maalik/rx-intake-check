@@ -106,8 +106,8 @@ export async function patientMutation(patient: Record<string, unknown>): Promise
 }
 
 // ---------- Catalog lookup ----------
-// Photon has no read-only catalog search. Resolution happens when you write a name onto a patient,
-// and one unresolved entry blocks the whole write. We use that: every lookup is sent with a
+// Allergy and medication names resolve when written onto a patient, and a patient call is all or
+// nothing (one unresolved entry means nothing is saved). We use that: every lookup is sent with a
 // sentinel entry that can never match, so nothing is saved, and Photon still reports how the real
 // name resolved. Exact matches come back only as "blocked", so their ids are recovered by writing
 // the name to a dedicated synthetic lookup patient and removing it again.

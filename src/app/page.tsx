@@ -21,7 +21,7 @@ export default function Home() {
   const [matchCandidates, setMatchCandidates] = useState<Candidate[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [saveMeds, setSaveMeds] = useState(true);
+  const [saveMeds, setSaveMeds] = useState(false);
   const [returningFromSignIn, setReturningFromSignIn] = useState(false);
 
   useEffect(() => {
@@ -76,8 +76,7 @@ export default function Home() {
           .map((c: { key: string; reason: string }) => `${c.key}: ${c.reason}`);
         throw new Error(reasons.join("\n") || json.message || "Photon did not save the patient");
       }
-      // Photon echoes clinical.notes on save but didn't persist them in our tests (FINDINGS.md #4),
-      // so this app keeps the uncoded items itself, in this browser, keyed by patient.
+      // Keep the uncoded items in this browser, keyed by patient, so the prescribe page can show them.
       try {
         if (body.notes) localStorage.setItem(`rx-intake-notes:${json.patient.id}`, body.notes);
       } catch {
@@ -128,8 +127,7 @@ export default function Home() {
             <label className="mt-6 flex items-start gap-2 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm">
               <input type="checkbox" className="mt-1" checked={saveMeds} onChange={(e) => setSaveMeds(e.target.checked)} />
               <span>
-                <b>Also save current medications to Photon.</b> Sandbox finding: in our tests, once a patient had any medication on file, Photon returned no allergy or
-                drug-interaction alerts at all (e.g. penicillin allergy + amoxicillin, warfarin + Bactrim). Untick to see allergy screening work; see FINDINGS.md.
+                <b>Also save current medications to Photon.</b>
               </span>
             </label>
           )}

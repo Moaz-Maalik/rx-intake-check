@@ -82,7 +82,7 @@ export default function PrescribePage({ params }: { params: Promise<{ patientId:
                     <p className="mt-3 font-medium">Not coded, so not screened</p>
                     <p className="whitespace-pre-wrap text-slate-600">{patient.clinical?.notes || localNotes}</p>
                     {!patient.clinical?.notes && (
-                      <p className="mt-1 text-xs text-slate-400">Kept by this app: Photon accepted the patient note but didn&apos;t store it (FINDINGS.md #4).</p>
+                      <p className="mt-1 text-xs text-slate-400">From this intake, kept by this app.</p>
                     )}
                   </>
                 )}
@@ -93,9 +93,7 @@ export default function PrescribePage({ params }: { params: Promise<{ patientId:
           </div>
           <div className="rounded-xl border border-violet-200 bg-violet-50 p-4 text-violet-900">
             <p className="font-semibold">Try it</p>
-            <p>Add a drug the patient is allergic to, e.g. amoxicillin for a penicillin allergy or Bactrim for a sulfa allergy. Photon&apos;s screening alert appears on the prescription card before signing.</p>
-            {meds.length > 0 && <p className="mt-2">This patient has medications on file. In our sandbox tests that stopped Photon&apos;s alerts entirely (see FINDINGS.md).</p>}
-          </div>
+            <p>Add a drug the patient is allergic to, e.g. amoxicillin for a penicillin allergy or Bactrim for a sulfa allergy. Photon&apos;s screening alert appears on the prescription card before signing.</p>          </div>
         </aside>
 
         <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">

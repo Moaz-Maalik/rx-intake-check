@@ -9,10 +9,10 @@ something real to check when the prescriber writes a prescription.
 
 ## Why
 
-Photon screens every prescription against the patient's allergies, medications and conditions, but only
-against **coded** entries (see `FINDINGS.md`). Real intake is messy ("sulfa drugs give me a rash"), and the
-obvious catalog choice can be the wrong one: coding a penicillin-class allergy as **Penicillin** instead of
-**Penicillins** produced no warning for amoxicillin in testing.
+Photon screens every prescription against the patient's allergies, medications and conditions, and its docs
+note that screening relies on **coded** entries. Real intake is messy ("sulfa drugs give me a rash", "the
+Advil family"), and a name like "penicillin" matches dozens of entries. Picking the right one is the step this
+app helps with: AI proposes, the clinician confirms.
 
 ## The flow
 
@@ -54,12 +54,12 @@ sandbox, so use a number you control. Nothing reaches a pharmacy in Neutron.
 
 ## Code map
 
-- `src/lib/photon.ts`: GraphQL client, machine-token cache, catalog lookup (see "API shape notes" in FINDINGS.md)
+- `src/lib/photon.ts`: GraphQL client, machine-token cache, allergy and medication lookup
 - `src/lib/ai.ts`: extraction (text + images, structured output) and candidate matching, with validation
 - `src/lib/offline.ts`: recorded extractions + rule-based matcher
 - `src/app/api/intake`, `src/app/api/patient`: the two server routes
 - `src/components/ReviewPanel.tsx`: the clinician review screen
 - `src/app/prescribe/[patientId]`: Photon's embedded prescribing card
-- `scripts/`: GraphQL helpers and the screening experiments behind FINDINGS.md
+- `scripts/`: GraphQL helpers and the script that generates the sample pill-bottle images
 
 See `DEMO.md` for the 15-minute walkthrough.
