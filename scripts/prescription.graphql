@@ -1,0 +1,18 @@
+mutation Prescription($prescription: PrescriptionInput!, $metadata: RequestMetadata!) {
+  prescription(prescription: $prescription, metadata: $metadata) {
+    __typename
+    ... on PrescriptionPayload {
+      prescription {
+        id
+        treatment { id name }
+        instructions
+        dispense { quantity unit daysSupply refillsAllowed }
+        screeningAlerts { severity type category description involvedEntities { id name } }
+        signing { state contentHash }
+      }
+      changes { key status severity category reason options { displayName value } }
+    }
+    ... on AmbiguousPrescriptionMatch { reason candidates { id instructions } }
+    ... on OperationError { type code message }
+  }
+}

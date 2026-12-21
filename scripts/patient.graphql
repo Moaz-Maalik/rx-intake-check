@@ -1,0 +1,23 @@
+mutation Patient($patient: PatientInput!, $metadata: RequestMetadata!) {
+  patient(patient: $patient, metadata: $metadata) {
+    __typename
+    ... on PatientPayload {
+      patient {
+        ... on Patient {
+          id
+          demographic { name { first last } dateOfBirth sex }
+          contact { phone }
+          clinical {
+            allergies { status entries { id name rxNormId } }
+            medications { status entries { id name rxNormId status } }
+            diagnoses { status entries { id name icd10Code } }
+            notes
+          }
+        }
+      }
+      changes { key status severity category reason options { displayName argument value } }
+    }
+    ... on AmbiguousPatientMatch { reason candidates { id firstName lastName dateOfBirth } }
+    ... on OperationError { type code message }
+  }
+}
